@@ -4,6 +4,7 @@
 // no hanzi detour, and reacts as soon as the child stops speaking.
 
 import { SAMPLE_RATE, mfcc, dtw, findSpeech } from "./dsp.js";
+import { MOE_FINALS } from "./moe-finals.js";
 
 const BLOCK = 160;                 // 10 ms endpointer blocks @16k
 const PRE_ROLL_BLOCKS = 30;        // 0.3 s kept before speech onset
@@ -71,7 +72,9 @@ export class VoiceMatcher {
 
   // Load + featurize pronunciation templates, best-match wins at runtime:
   //  1. bundled defaults — audio/{id}.wav (37 recordings) or
-  //     audio/templates/{id}.wav (synthesized 結合韻/拼音)
+  //     audio/templates/{id}.wav (synthesized 結合韻/拼音); the 結合韻 also
+  //     get the MoE dictionary recording (audio/moe/), cut to the character
+  //     in memory — the file itself stays as published
   //  2. personal takes committed to the repo — audio/personal/ (manifest.json)
   //  3. takes recorded on THIS device via record.html (IndexedDB)
   async init(ids) {
@@ -81,6 +84,9 @@ export class VoiceMatcher {
         ?? await this._fetchWav(`./audio/templates/${enc}.wav`);
       if (data) this._addTemplate(id, data);
       else this._dbg(`template missing: ${id}`);
+      const moe = MOE_FINALS[id];
+      const full = moe && await this._fetchWav(`./audio/moe/${enc}.mp3`);
+      if (full) this._addTemplate(id, full.subarray(Math.floor(moe.start * SAMPLE_RATE), Math.ceil(moe.end * SAMPLE_RATE)));
     });
     await Promise.all(jobs);
 
