@@ -448,6 +448,10 @@ body {
   background: #fff4dc url("../../lab/face-game/icon-512.png") center / contain no-repeat;
 }
 
+.lab-card__preview--dots {
+  background: #fff url("../../lab/svg-dot-to-dot/preview.svg") center / contain no-repeat;
+}
+
 .lab-card__preview--wave {
   background: linear-gradient(160deg, #070c18 0%, #0a1628 50%, #050810 100%);
   position: relative;
