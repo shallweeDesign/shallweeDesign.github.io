@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shallweedesign.com/thelalu_cta/sitemap.xml

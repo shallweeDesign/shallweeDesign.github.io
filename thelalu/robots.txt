@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shallweedesign.github.io/thelalu/sitemap.xml
+Sitemap: https://shallweedesign.com/thelalu/sitemap.xml

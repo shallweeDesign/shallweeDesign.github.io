@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://shallweedesign.com/thelalu_cta/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://shallweedesign.com/thelalu_cta/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shallweedesign.com/thelalu_cta/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shallweedesign.com/thelalu_cta/"/>
+  </url>
+  <url>
+    <loc>https://shallweedesign.com/thelalu_cta/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://shallweedesign.com/thelalu_cta/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shallweedesign.com/thelalu_cta/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shallweedesign.com/thelalu_cta/"/>
+  </url>
+</urlset>
